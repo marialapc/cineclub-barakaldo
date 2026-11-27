@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Cineclub Barakaldo. Cine independiente, cultura y comunidad."
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/assets/favicon.png?v=3"
+    />
+    <title>Cineclub Barakaldo</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+
+  <body>
+    <header class="header">
+      <a href="#" class="logo">
+        <img src="./assets/logo.png" alt="Cineclub Barakaldo" />
+      </a>
+
+      <nav class="navigation">
+        <a href="#programación" data-i18n="navProgram">Programación</a>
+        <a href="#club" data-i18n="navAbout">Club</a>
+        <a href="#participa" data-i18n="navTakePart">Participa</a>
+      </nav>
+
+      <div class="language">
+        <div class="language_switch">
+          <button class="lang-btn active" data-lang="es" aria-pressed="true">
+            ES
+          </button>
+          <button class="lang-btn" data-lang="eu" aria-pressed="false">
+            EU
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero__content">
+          <img
+            class="hero__img"
+            src="./assets/hero.jpg"
+            alt="Cartel de La Haine"
+          />
+
+          <a
+            class="hero__button"
+            href="https://www.eventbrite.es/e/2003356686779?aff=oddtdtcreator"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-i18n="heroButton">RESERVA TU ENTRADA</span>
+            <span>↗</span>
+          </a>
+
+          <div class="hero__description">
+            <span>LA HAINE</span>
+            <span> — </span>
+            <span>MATHIEU KASSOVITZ</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="screening" id="programación">
+        <div class="screening__heading">
+          <span>01 / <span data-i18n="navProgram">PROGRAMACIÓN</span></span>
+        </div>
+
+        <div class="screening__content">
+          <div class="screening__poster">
+            <img src="./assets/poster.jpg" alt="Cartel de La Haine" />
+          </div>
+
+          <div class="screening__info">
+            <span class="screening__tag" data-i18n="nextTag">
+              PRÓXIMA PROYECCIÓN
+            </span>
+
+            <h3 data-i18n="movieTitle">LA HAINE</h3>
+
+            <p>
+              <strong data-i18n="screeningTitle">Título:</strong>
+              <span data-i18n="screeningTitleName">La Haine</span>
+            </p>
+            <p>
+              <strong data-i18n="screeningYear">Año:</strong>
+              <span data-i18n="screeningYearNumber">1995</span>
+            </p>
+            <p>
+              <strong data-i18n="screeningCountry">País:</strong>
+              <span data-i18n="screeningCountryName">Francia</span>
+            </p>
+            <p>
+              <strong data-i18n="screeningDirector">Dirección:</strong>
+              <span data-i18n="screeningDirectorName">Mathieu Kassovitz</span>
+            </p>
+            <p>
+              <strong data-i18n="screeningWriter">Guión:</strong>
+              <span data-i18n="screeningWriterName">Mathieu Kassovitz</span>
+            </p>
+            <p>
+              <strong data-i18n="screeningCast">Reparto:</strong>
+              <span data-i18n="screeningCastNames">
+                Vincent Cassel, Hubert Koundé, Saïd Taghmaoui, Abdel Ahmed
+                Ghili, Solo Dicko...</span
+              >
+            </p>
+            <p>
+              <strong data-i18n="screeningGenre">Género:</strong>
+              <span data-i18n="screeningGenreName">Drama</span>
+            </p>
+            <p>
+              <strong data-i18n="screeningDuration">Duración:</strong>
+              <span data-i18n="screeningDurationNumber">98 min.</span>
+            </p>
+            <p>
+              <strong data-i18n="screeningSinopsis">Sinopsis:</strong>
+              <span data-i18n="screeningSinopsisName"
+                >Tres jóvenes amigos —Vinz, Hubert y Saïd— pasan un día en los
+                suburbios de París tras una noche de disturbios provocados por
+                la brutalidad policial. En una ciudad marcada por la tensión
+                social, la violencia y la discriminación, los tres recorren las
+                calles mientras intentan encontrar su lugar en una sociedad que
+                parece haberlos condenado de antemano. Una historia sobre la
+                marginalidad, la desigualdad y el círculo de violencia.</span
+              >
+            </p>
+
+            <a
+              href="https://www.youtube.com/watch?v=FKwcXt3JIaU"
+              class="screening__link"
+              data-i18n="trailer"
+            >
+              Trailer ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="club">
+        <div class="section-heading">
+          <span>03 / <span data-i18n="navAbout">ARCHIVO</span></span>
+        </div>
+
+        <p data-i18n="aboutDescription">
+          Somos un cineclub independiente de Barakaldo. Creemos en el cine como
+          espacio de encuentro, reflexión y cultura.
+        </p>
+      </section>
+
+      <section class="takePart" id="participa">
+        <div class="section-heading">
+          <span>03 / <span data-i18n="navTakePart">Participa</span></span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="contacto">
+      <div class="footer__links">
+        <a
+          href="https://www.instagram.com/cineclub_barakaldo"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          INSTAGRAM ↗
+        </a>
+
+        <a href="mailto:cineclub.barakaldo@gmail.com" data-i18n="contact">
+          CONTACTO ↗
+        </a>
+      </div>
+
+      <span class="footer__copyright">© 2026 CINECLUB BARAKALDO</span>
+    </footer>
+  </body>
+</html>
