@@ -121,23 +121,35 @@
               <strong data-i18n="screeningDuration">Duración:</strong>
               <span data-i18n="screeningDurationNumber">98 min.</span>
             </p>
-            <p>
-              <strong data-i18n="screeningSinopsis">Sinopsis:</strong>
-              <span data-i18n="screeningSinopsisName"
-                >Tres jóvenes amigos —Vinz, Hubert y Saïd— pasan un día en los
-                suburbios de París tras una noche de disturbios provocados por
-                la brutalidad policial. En una ciudad marcada por la tensión
-                social, la violencia y la discriminación, los tres recorren las
-                calles mientras intentan encontrar su lugar en una sociedad que
-                parece haberlos condenado de antemano. Una historia sobre la
-                marginalidad, la desigualdad y el círculo de violencia.</span
-              >
-            </p>
+            <div class="screening__synopsis">
+                <p>
+                  <strong data-i18n="screeningSinopsis">Sinopsis:</strong>
+                  <span data-i18n="screeningSinopsisName">
+                    Tres jóvenes amigos —Vinz, Hubert y Saïd— pasan un día en los
+                    suburbios de París tras una noche de disturbios provocados por
+                    la brutalidad policial. En una ciudad marcada por la tensión
+                    social, la violencia y la discriminación, los tres recorren las
+                    calles mientras intentan encontrar su lugar en una sociedad que
+                    parece haberlos condenado de antemano. Una historia sobre la
+                    marginalidad, la desigualdad y el círculo de violencia.
+                  </span>
+                </p>
+              
+                <button
+                  class="screening__read-more"
+                  type="button"
+                  data-i18n="readMore"
+                >
+                  Leer más
+                </button>
+              </div>
 
             <a
               href="https://www.youtube.com/watch?v=FKwcXt3JIaU"
               class="screening__link"
               data-i18n="trailer"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               Trailer ↗
             </a>
@@ -149,11 +161,40 @@
         <div class="section-heading">
           <span>03 / <span data-i18n="navAbout">ARCHIVO</span></span>
         </div>
-
-        <p data-i18n="aboutDescription">
-          Somos un cineclub independiente de Barakaldo. Creemos en el cine como
-          espacio de encuentro, reflexión y cultura.
-        </p>
+        <div class="about__content">
+            <div class="about__content-text">
+          <p data-i18n="aboutDescription01">
+            Somos una iniciativa de cine comunitario nacida en los barrios de
+            Barakaldo.
+          </p>
+          <p data-i18n="aboutDescription02">
+            Buscamos crear espacios de encuentro a través de una programación
+            cuidada que apuesta por el cine de culto, independiente y de autor,
+            así como de cinematografías menos representadas, poniendo el foco en
+            la diversidad cultural, de género y lingüística.
+          </p>
+          <p data-i18n="aboutDescription03">
+            Queremos hacer del cine una experiencia colectiva, accesible e
+            inclusiva. Por ello, más allá de proyecciones, promovemos encuentros
+            y actividades que fomentan la creación y la participación activa del
+            vecindario en la vida cultural del municipio.
+          </p>
+          <p data-i18n="aboutDescription04">
+            Asimismo, tenemos como objetivo impulsar el talento local, dar
+            visibilidad a cineastas emergentes y establecer vínculos con otras
+            asociaciones y entidades culturales, contribuyendo al
+            fortalecimiento del tejido social de Barakaldo y su entorno.
+          </p>
+          <p data-i18n="aboutDescription05">
+            Creemos en el cine como una herramienta para explorar otras
+            realidades, generar conversaciones y construir comunidad.
+          </p>
+          <strong>
+            <p data-i18n="aboutDescription06">xoxoxo Cineclub Barakaldo</p>
+          </strong>
+        </div>
+        <img class="about__content-picture" src="./assets/about.jpg" alt="team">
+        </div>
       </section>
 
       <section class="takePart" id="participa">
