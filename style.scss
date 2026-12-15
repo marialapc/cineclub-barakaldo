@@ -1,7 +1,7 @@
 $black: #000000;
 $white: #f4f4f4;
 $detail: hsl(69, 100%, 51%);
-$grey: #99958e;
+$grey: #aeaba7;
 $font: Arial, Helvetica, sans-serif;
 
 * {
@@ -28,7 +28,7 @@ a {
 .header {
   background: $black;
   color: $white;
-  min-height: 85px;
+  min-height: 50px;
   padding: 0 2%;
   display: flex;
   align-items: center;
@@ -40,9 +40,10 @@ a {
     font-size: 12px;
     text-transform: uppercase;
     font-weight: bold;
+    color: $grey;
 
     a:hover {
-      color: $detail;
+      color: $white;
     }
   }
 
@@ -62,8 +63,8 @@ a {
         background: transparent;
         color: #aaa;
         border: none;
-        padding: 7px 10px;
-        font-size: 11px;
+        padding: 6px 8px;
+        font-size: 10px;
         font-weight: bold;
         cursor: pointer;
         transition: all 0.2s ease;
@@ -102,6 +103,7 @@ a {
   min-height: 790px;
   display: flex;
   justify-content: center;
+  padding-bottom: 56px;
 
   &__content {
     background-image: url("./assets/hero.jpg");
@@ -182,7 +184,7 @@ a {
   }
 
   @media (max-width: 480px) {
-    min-height: 570px;
+    min-height: 680px;
 
     &__description {
       font-size: 8px;
@@ -200,13 +202,8 @@ a {
 }
 
 .screening,
-.takePart,
 .about {
-  padding: 100px 5%;
-
-  @media (max-width: 480px) {
-    padding: 70px 5%;
-  }
+  padding: 40px 5%;
 }
 
 .section-heading,
@@ -214,9 +211,8 @@ a {
   display: flex;
   justify-content: flex-end;
   padding-bottom: 15px;
-  border-bottom: 1px solid $black;
   font-size: 10px;
-  font-weight: bold;
+  font-weight: 600;
   letter-spacing: 1px;
 }
 
@@ -273,14 +269,14 @@ a {
 
   &__synopsis {
     p {
-      display: -webkit-box;
-      line-clamp: 4;
-      box-orient: vertical;
+      max-height: 5.1em;
       overflow: hidden;
+      display: block;
+      line-height: 1.7;
     }
 
     &.is-expanded p {
-      display: block;
+      max-height: none;
     }
   }
 
@@ -299,7 +295,6 @@ a {
     display: inline-block;
     margin-top: 35px;
     padding-bottom: 8px;
-    border-bottom: 2px solid $detail;
     font-size: 11px;
     font-weight: bold;
   }
@@ -335,18 +330,12 @@ a {
 }
 
 .about {
-  background: $black;
-  color: $white;
-
-  .section-heading {
-    border-color: $white;
-  }
-
   &__content {
     display: flex;
     align-items: flex-start;
     gap: 8%;
     margin-top: 45px;
+    padding-bottom: 80px;
     p {
       max-width: 650px;
       margin-top: 0;
@@ -356,9 +345,9 @@ a {
     }
     img {
       display: block;
-      max-width: 50%;
+      max-width: 45%;
       height: auto;
-      border-radius: 12px;
+      border-radius: 4px;
     }
   }
 
@@ -366,6 +355,7 @@ a {
     &__content {
       flex-direction: column-reverse;
       gap: 40px;
+      padding-bottom: 20px;
     }
 
     img {
@@ -376,7 +366,7 @@ a {
 
 .footer {
   background: $black;
-  color: $white;
+  color: $grey;
   padding: 45px 5%;
   display: flex;
   align-items: center;
@@ -385,7 +375,7 @@ a {
   gap: 25px;
 
   a:hover {
-    color: $detail;
+    color: $white;
   }
 
   p,
