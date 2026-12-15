@@ -34,15 +34,15 @@ const translations = {
     readMore: "Leer más",
     readLess: "Leer menos",
     /////////
-    trailer: "TRAILER ↗",
-    tickets: "ENTRADAS ↗",
+    trailer: "TRAILER",
+    tickets: "ENTRADAS",
     aboutDescription01:"Somos una iniciativa de cine comunitario nacida en los barrios de Barakaldo.",
     aboutDescription02:"Buscamos crear espacios de encuentro a través de una programación cuidada que apuesta por el cine de culto, independiente y de autor, así como de cinematografías menos representadas, poniendo el foco en la diversidad cultural, de género y lingüística.",
     aboutDescription03:"Queremos hacer del cine una experiencia colectiva, accesible e inclusiva. Por ello, más allá de proyecciones, promovemos encuentros y actividades que fomentan la creación y la participación activa del vecindario en la vida cultural del municipio.",
     aboutDescription04:"Asimismo, tenemos como objetivo impulsar el talento local, dar visibilidad a cineastas emergentes y establecer vínculos con otras asociaciones y entidades culturales, contribuyendo al fortalecimiento del tejido social de Barakaldo y su entorno.",
     aboutDescription05:"Creemos en el cine como una herramienta para explorar otras realidades, generar conversaciones y construir comunidad.",
     aboutDescription06:"xoxoxo Cineclub Barakaldo",
-    contact: "CONTACTO ↗",
+    contact: "CONTACTO",
   },
 
   eu: {
@@ -79,15 +79,15 @@ const translations = {
     readMore: "Gehiago irakurri",
     readLess: "Gutxiago irakurri",
     /////////
-    trailer: "TRAILERRA ↗",
-    tickets: "SARRERAK ↗",
+    trailer: "TRAILERRA",
+    tickets: "SARRERAK",
     aboutDescription01:"Barakaldoko auzoetan jaiotako zinema komunitarioko ekimen bat gara",
     aboutDescription02:"Topaguneak sortu nahi ditugu programazio zaindu baten bidez, kultuzko zinemaren, zinema independentearen eta egile-zinemaren alde egiten duena, bai eta hain ordezkatuta ez dauden zinematografien alde ere, fokua kultura-, genero- eta hizkuntza-aniztasunean jarriz.",
     aboutDescription03:"Zinema esperientzia kolektibo, irisgarri eta inklusibo bihurtu nahi dugu. Horregatik, proiekzioez gain, udalerriko kultura-bizitzan auzotarren sorkuntza eta parte-hartze aktiboa sustatzen duten topaketak eta jarduerak sustatzen ditugu.",
     aboutDescription04:"Era berean, tokiko talentua bultzatzea, sortzen ari diren zinemagileei ikusgarritasuna ematea eta beste kultur elkarte eta erakunde batzuekin loturak ezartzea dugu helburu, Barakaldoko eta inguruko gizarte-ehuna indartzen lagunduz.",
     aboutDescription05:"Zinea beste errealitate batzuk aztertzeko, elkarrizketak sortzeko eta komunitatea eraikitzeko tresna gisa sinesten dugu.",
     aboutDescription06:"xoxoxo Cineclub Barakaldo",
-    contact: "KONTAKTUA ↗",
+    contact: "KONTAKTUA",
   },
 };
 
