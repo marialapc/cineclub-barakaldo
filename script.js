@@ -35,6 +35,7 @@ const translations = {
     readLess: "Leer menos",
     /////////
     trailer: "TRAILER ↗",
+    tickets: "ENTRADAS ↗",
     aboutDescription01:"Somos una iniciativa de cine comunitario nacida en los barrios de Barakaldo.",
     aboutDescription02:"Buscamos crear espacios de encuentro a través de una programación cuidada que apuesta por el cine de culto, independiente y de autor, así como de cinematografías menos representadas, poniendo el foco en la diversidad cultural, de género y lingüística.",
     aboutDescription03:"Queremos hacer del cine una experiencia colectiva, accesible e inclusiva. Por ello, más allá de proyecciones, promovemos encuentros y actividades que fomentan la creación y la participación activa del vecindario en la vida cultural del municipio.",
@@ -79,6 +80,7 @@ const translations = {
     readLess: "Gutxiago irakurri",
     /////////
     trailer: "TRAILERRA ↗",
+    tickets: "SARRERAK ↗",
     aboutDescription01:"Barakaldoko auzoetan jaiotako zinema komunitarioko ekimen bat gara",
     aboutDescription02:"Topaguneak sortu nahi ditugu programazio zaindu baten bidez, kultuzko zinemaren, zinema independentearen eta egile-zinemaren alde egiten duena, bai eta hain ordezkatuta ez dauden zinematografien alde ere, fokua kultura-, genero- eta hizkuntza-aniztasunean jarriz.",
     aboutDescription03:"Zinema esperientzia kolektibo, irisgarri eta inklusibo bihurtu nahi dugu. Horregatik, proiekzioez gain, udalerriko kultura-bizitzan auzotarren sorkuntza eta parte-hartze aktiboa sustatzen duten topaketak eta jarduerak sustatzen ditugu.",
@@ -164,3 +166,35 @@ if (document.readyState === "loading") {
 } else {
   init();
 }
+
+// Parallax effect on scroll
+
+const floatingSections = document.querySelectorAll(
+  ".screening, .about"
+);
+
+let lastScrollY = window.scrollY;
+
+window.addEventListener("scroll", () => {
+  const currentScrollY = window.scrollY;
+  const scrollingDown = currentScrollY > lastScrollY;
+
+  floatingSections.forEach((section) => {
+    const rect = section.getBoundingClientRect();
+
+    if (rect.top < window.innerHeight * 0.9 && rect.bottom > 0) {
+      section.classList.add("is-visible");
+
+      if (!scrollingDown) {
+        section.classList.add("scrolling-up");
+      } else {
+        section.classList.remove("scrolling-up");
+      }
+    } else {
+      section.classList.remove("is-visible");
+      section.classList.remove("scrolling-up");
+    }
+  });
+
+  lastScrollY = currentScrollY;
+}, { passive: true });
