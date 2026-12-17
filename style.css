@@ -119,19 +119,13 @@ a {
   background-repeat: no-repeat;
   border-radius: 12px;
   overflow: hidden;
-  position: relative;
-  display: flex;
-  flex-direction: column;
   width: 100%;
-  height: 100%;
-  min-height: 600px;
-  gap: 20px;
+  min-height: 100%;
 }
 .hero__description {
   position: absolute;
   bottom: 6%;
   left: 4%;
-  align-self: start;
   padding-top: 20px;
   padding-bottom: 5px;
   line-height: 1.5;
@@ -164,6 +158,7 @@ a {
 }
 .hero__link {
   display: block;
+  position: relative;
   width: 98%;
   flex: 1;
   min-height: 0;
@@ -172,17 +167,31 @@ a {
 }
 @media (max-width: 800px) {
   .hero {
-    min-height: 600px;
+    min-height: auto;
+    padding-bottom: 42px;
   }
-  .hero__description {
-    font-size: 10px;
-    flex-wrap: wrap;
+  .hero__content {
+    min-height: 500px;
+  }
+  .hero__button, .hero__description {
+    position: static;
+    margin-left: 5%;
   }
   .hero__button {
+    display: inline-flex;
+    margin-top: 18px;
     padding: 8px 12px;
   }
   .hero__button span {
     font-size: 12px;
+  }
+  .hero__description {
+    font-size: 10px;
+    padding: 0;
+    margin-top: 12px;
+  }
+  .hero__link {
+    flex: initial;
   }
 }
 
@@ -207,7 +216,8 @@ a {
 }
 .screening__content {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
   gap: 8%;
   margin-top: 45px;
 }
