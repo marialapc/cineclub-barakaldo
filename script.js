@@ -1,3 +1,10 @@
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+window.addEventListener("load", () => {
+  window.scrollTo(0, 0);
+});
 
 const translations = {
   es: {
@@ -9,6 +16,7 @@ const translations = {
     nextTag: "PRÓXIMA SESIÓN",
     /////////
     movieTitle: "LA HAINE",
+    screeningInfo: "19 ENE · 18:30 · C.C. Clara Campoamor",
     screeningTitle: "Título original:",
     screeningTitleName: "La Haine (Hate)",
     screeningYear: "Año:",
@@ -24,11 +32,7 @@ const translations = {
     screeningGenre:"Género:",
     screeningGenreName:"Drama",
     screeningDuration:"Duración:",
-    screeningDurationNumber:"98 min.",
-    screeningPlace:"Lugar:",
-    screeningPlaceName:"C.C. Clara Campoamor",
-    screeningTime:"Fecha y hora:",
-    screeningTimeNumber:"19 de enero - 18:30",
+    screeningDurationNumber:"98 mins",
     screeningSinopsis:"Sinopsis:",
     screeningSinopsisName:"Tres jóvenes amigos —Vinz, Hubert y Saïd— pasan un día en los suburbios de París tras una noche de disturbios provocados por la brutalidad policial. En una ciudad marcada por la tensión social, la violencia y la discriminación, los tres recorren las calles mientras intentan encontrar su lugar en una sociedad que parece haberlos condenado de antemano. Una historia sobre la marginalidad, la desigualdad y el círculo de violencia.",
     readMore: "Leer más",
@@ -54,6 +58,7 @@ const translations = {
     nextTag: "HURRENGO SAIOA",
     /////////
     movieTitle: "LA HAINE",
+    screeningInfo: "URT 19 · 18:30 · C.C. Clara Campoamor",
     screeningTitle: "Jatorrizko izenburua:",
     screeningTitleName: "La Haine (Hate)",
     screeningYear: "Urtea:",
@@ -69,11 +74,7 @@ const translations = {
     screeningGenre:"Generoa:",
     screeningGenreName:"Drama",
     screeningDuration:"Iraupena:",
-    screeningDurationNumber:"98 min.",
-    screeningPlace:"Tokia",
-    screeningPlaceName:"C.C. Clara Campoamor",
-    screeningTime:"Eguna eta ordua",
-    screeningTimeNumber:"Urtarrilak 19 - 18:30",
+    screeningDurationNumber:"98 mins",
     screeningSinopsis:"Sinopsis:",
     screeningSinopsisName:"Hiru lagun gazte — Vinz, Hubert eta Saïd — egun bat igarotzen ari dira Parisko aldirietan, poliziaren basakeriak eragindako istilu-gau baten ondoren. Tentsio sozialak, indarkeriak eta diskriminazioak markatutako hiri batean, hirurak kalez kale ibiltzen dira, aldez aurretik kondenatu bide dituen gizarte batean beren lekua aurkitzen saiatzen diren bitartean. Marjinalitateari, desberdintasunari eta indarkeriaren zirkuluari buruzko istorioa da.",
     readMore: "Gehiago irakurri",
@@ -167,34 +168,63 @@ if (document.readyState === "loading") {
   init();
 }
 
-// Parallax effect on scroll
+
+
+// PARALLAX EFFECT
 
 const floatingSections = document.querySelectorAll(
   ".screening, .about"
 );
 
-let lastScrollY = window.scrollY;
-
-window.addEventListener("scroll", () => {
-  const currentScrollY = window.scrollY;
-  const scrollingDown = currentScrollY > lastScrollY;
-
+function updateParallax() {
   floatingSections.forEach((section) => {
     const rect = section.getBoundingClientRect();
 
-    if (rect.top < window.innerHeight * 0.9 && rect.bottom > 0) {
-      section.classList.add("is-visible");
+    const isScreening = section.classList.contains("screening");
 
-      if (!scrollingDown) {
-        section.classList.add("scrolling-up");
-      } else {
-        section.classList.remove("scrolling-up");
-      }
-    } else {
-      section.classList.remove("is-visible");
-      section.classList.remove("scrolling-up");
+    const speed = isScreening ? 0.11 : 0.07;
+    const maxMovement = isScreening ? 50 : 30;
+
+    const progress = Math.max(
+      0,
+      window.innerHeight - rect.top
+    );
+
+    const movement = Math.min(
+      progress * speed,
+      maxMovement
+    );
+
+    const target = section.querySelector(
+      isScreening ? ".screening__content" : ".about__content"
+    );
+
+    if (target) {
+      target.style.setProperty(
+        "--parallax-y",
+        `${-movement}px`
+      );
     }
   });
+}
 
-  lastScrollY = currentScrollY;
-}, { passive: true });
+let ticking = false;
+
+window.addEventListener(
+  "scroll",
+  () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        updateParallax();
+        ticking = false;
+      });
+
+      ticking = true;
+    }
+  },
+  { passive: true }
+);
+
+window.addEventListener("resize", updateParallax);
+
+updateParallax();

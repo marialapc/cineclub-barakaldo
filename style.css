@@ -9,7 +9,7 @@ html {
 }
 
 body {
-  background: #f4f4f4;
+  background: #000000;
   color: #000000;
   font-family: Arial, Helvetica, sans-serif;
   font-variant-emoji: text;
@@ -110,7 +110,7 @@ a {
   min-height: 790px;
   display: flex;
   justify-content: center;
-  padding-bottom: 56px;
+  margin-bottom: 56px;
 }
 .hero__content {
   background-image: url("./assets/hero.jpg");
@@ -146,11 +146,16 @@ a {
   font-size: 11px;
   font-weight: bold;
   transition: background 0.1s;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.hero__button .arrow {
+  transition: transform 0.25s ease;
 }
 .hero__button:hover {
-  background: #f4f4f4;
-  color: #000000;
-  border-color: #000000;
+  color: white;
+}
+.hero__button:hover .arrow {
+  transform: translate(2px, -2px);
 }
 .hero__button span {
   font-size: 18px;
@@ -204,7 +209,7 @@ a {
 .screening__heading {
   display: flex;
   justify-content: flex-end;
-  padding-bottom: 15px;
+  padding-bottom: 35px;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 1px;
@@ -213,6 +218,7 @@ a {
 .screening {
   background: #f4f4f4;
   color: #000000;
+  padding-bottom: 90px;
 }
 .screening__content {
   display: flex;
@@ -238,10 +244,14 @@ a {
   max-width: 550px;
 }
 .screening__info h3 {
-  margin: 25px 0;
+  margin-top: 25px;
+  margin-bottom: 12px;
   font-size: clamp(35px, 5vw, 65px);
   line-height: 0.95;
   letter-spacing: -3px;
+}
+.screening__info h4 {
+  margin-bottom: 25px;
 }
 .screening__info p {
   font-size: 15px;
@@ -317,6 +327,10 @@ a {
   }
 }
 
+.about {
+  background-color: #000000;
+  color: #c9c7c5;
+}
 .about__content {
   display: flex;
   align-items: flex-start;
@@ -336,6 +350,10 @@ a {
   max-width: 45%;
   height: auto;
   border-radius: 4px;
+}
+.about__content-signature {
+  margin-top: 30px !important;
+  color: rgba(255, 255, 255, 0.7960784314);
 }
 @media (max-width: 800px) {
   .about__content {
@@ -396,23 +414,6 @@ a {
   }
 }
 
-.screening,
-.about {
-  background: #f4f4f4;
-  position: relative;
-  z-index: 1;
-  transform: translateY(60px);
-  transition: transform 1.5s cubic-bezier(0.2, 0.7, 0.3, 1);
-}
-.screening.is-visible,
-.about.is-visible {
-  transform: translateY(0);
-}
-.screening.scrolling-up,
-.about.scrolling-up {
-  transform: translateY(-15px);
-}
-
 .arrow {
   display: inline-block;
   width: 1em;
@@ -431,6 +432,18 @@ a {
 .screening__link:hover .arrow,
 .footer__links a:hover .arrow {
   transform: translate(2px, -2px);
+}
+
+.screening,
+.about {
+  position: relative;
+  z-index: 1;
+}
+
+.screening__content,
+.about__content {
+  transform: translate3d(0, var(--parallax-y, 0px), 0);
+  will-change: transform;
 }
 
 /*# sourceMappingURL=style.css.map */
