@@ -196,10 +196,10 @@ a {
 
   @media (max-width: 800px) {
     min-height: auto;
-    padding-bottom: 42px;
+    padding-bottom: 22px;
 
     &__content {
-      min-height: 500px;
+      min-height: 540px;
     }
 
     &__button,
@@ -463,7 +463,7 @@ a {
 
   @media (max-width: 800px) {
     padding-top: 0;
-    padding-bottom: 80px;
+    padding-bottom: 50px;
     flex-direction: column;
     align-items: flex-start;
 
